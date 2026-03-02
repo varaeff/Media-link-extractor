@@ -30,8 +30,9 @@ onMounted(fetchMedia);
       </h1>
       <Button
         size="sm"
+        class="cursor-pointer"
         :variant="isCopied ? 'outline' : 'default'"
-        :disabled="!filteredLinks.length"
+        :disabled="!filteredLinks.length || isCopied"
         @click="copyToClipboard(filteredLinks)"
       >
         {{ isCopied ? "Copied" : `Copy ${activeTab}` }}

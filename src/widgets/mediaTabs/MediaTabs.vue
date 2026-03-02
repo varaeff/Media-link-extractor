@@ -14,15 +14,14 @@ const activeTab = defineModel<MediaType>("activeTab", {
 <template>
   <Tabs v-model="activeTab" class="w-full">
     <TabsList class="grid w-full grid-cols-3 mb-4 h-9">
-      <TabsTrigger :value="MEDIA_TYPES.ALL" class="text-xs">{{
-        MEDIA_TYPES.ALL
-      }}</TabsTrigger>
-      <TabsTrigger :value="MEDIA_TYPES.IMAGES" class="text-xs">{{
-        MEDIA_TYPES.IMAGES
-      }}</TabsTrigger>
-      <TabsTrigger :value="MEDIA_TYPES.VIDEOS" class="text-xs">{{
-        MEDIA_TYPES.VIDEOS
-      }}</TabsTrigger>
+      <TabsTrigger
+        v-for="value in MEDIA_TYPES"
+        :key="value"
+        :value="value"
+        class="text-[10px] uppercase font-bold tracking-tight cursor-pointer"
+      >
+        {{ value }}
+      </TabsTrigger>
     </TabsList>
 
     <TabsContent :value="activeTab" class="mt-0">
@@ -39,9 +38,15 @@ const activeTab = defineModel<MediaType>("activeTab", {
           :key="link + index"
           class="py-1.5 px-2 mb-1 border-b border-transparent hover:border-border transition-all"
         >
-          <p class="text-[10px] font-mono truncate flex-1 text-foreground/80">
+          <a
+            :href="link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[10px] font-mono truncate block text-foreground/70 hover:text-primary hover:underline selection:bg-primary/20"
+            :title="link"
+          >
             {{ link }}
-          </p>
+          </a>
         </div>
       </ScrollArea>
     </TabsContent>
